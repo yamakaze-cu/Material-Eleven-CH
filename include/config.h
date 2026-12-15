@@ -12,7 +12,7 @@ typedef struct {
 	int device;
 	int eq_mode;      // 0 = Off, 1 = Heavy, 2 = Pop, 3 = Jazz, 4 = Unique
 	SceBool eq_volume; // Halve output volume while an EQ preset is active
-	int language;     // 0 = System, 1 = English, 2 = Español (LANG_PREF_*)
+	int language;     // 0 = System, 1 = English, 2 = Español, 3 = 中文 (LANG_PREF_*)
 	int group_end;    // When an album or artist ends: CONFIG_GROUP_END_*
 } config_t;
 

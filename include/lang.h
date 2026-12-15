@@ -7,7 +7,7 @@
 // (tests/test_lang.c). Quien lee el idioma de la consola es main.c.
 
 typedef enum {
-#define X(id, en, es) id,
+#define X(id, en, es, zh) id,
 #include "lang_strings.h"
 #undef X
 	STR_COUNT
@@ -17,6 +17,7 @@ typedef enum {
 typedef enum {
 	LANG_EN = 0,
 	LANG_ES,
+	LANG_ZH,
 	LANG_COUNT
 } Lang;
 
@@ -25,11 +26,14 @@ typedef enum {
 #define LANG_PREF_SYSTEM  0
 #define LANG_PREF_ENGLISH 1
 #define LANG_PREF_SPANISH 2
-#define LANG_PREF_COUNT   3
+#define LANG_PREF_CHINESE 3
+#define LANG_PREF_COUNT   4
 
-// Replica de SCE_SYSTEM_PARAM_LANG_SPANISH (psp2/system_param.h), para no
-// incluir headers de SCE aqui.
-#define LANG_SYSTEM_SPANISH 3
+// Replicas de SCE_SYSTEM_PARAM_LANG_* (psp2/system_param.h), para no incluir
+// headers de SCE aqui.
+#define LANG_SYSTEM_SPANISH   3
+#define LANG_SYSTEM_CHINESE_T 10
+#define LANG_SYSTEM_CHINESE_S 11
 
 // El texto `id` en el idioma activo. Nunca devuelve NULL.
 const char *Lang_Get(LangString id);
