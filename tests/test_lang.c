@@ -25,14 +25,14 @@ static int failures = 0;
 } while (0)
 
 static const char *const string_ids[STR_COUNT] = {
-#define X(id, en, es) [id] = #id,
+#define X(id, en, es, zh) [id] = #id,
 #include "lang_strings.h"
 #undef X
 };
 
-// Idiomas de sistema (SceSystemParamLang) que no son espanol: japones, ingles
-// de EE. UU., frances, aleman, ruso, chino simplificado e ingles britanico.
-static const int non_spanish_systems[] = { 0, 1, 2, 4, 8, 11, 18 };
+// Idiomas de sistema (SceSystemParamLang) que no son espanol ni chino: japones,
+// ingles de EE. UU., frances, aleman, ruso e ingles britanico.
+static const int non_spanish_systems[] = { 0, 1, 2, 4, 8, 18 };
 #define NON_SPANISH_COUNT (int)(sizeof(non_spanish_systems) / sizeof(non_spanish_systems[0]))
 
 static void test_resolve(void) {
@@ -41,11 +41,20 @@ static void test_resolve(void) {
 		CHECK(Lang_Resolve(LANG_PREF_SYSTEM, sys) == LANG_EN, "Sistema con idioma %d deberia dar ingles", sys);
 		CHECK(Lang_Resolve(LANG_PREF_ENGLISH, sys) == LANG_EN, "English con idioma %d deberia dar ingles", sys);
 		CHECK(Lang_Resolve(LANG_PREF_SPANISH, sys) == LANG_ES, "Español con idioma %d deberia dar espanol", sys);
+		CHECK(Lang_Resolve(LANG_PREF_CHINESE, sys) == LANG_ZH, "中文 con idioma %d deberia dar chino", sys);
 	}
 
 	CHECK(Lang_Resolve(LANG_PREF_SYSTEM, LANG_SYSTEM_SPANISH) == LANG_ES, "Sistema en espanol deberia dar espanol");
 	CHECK(Lang_Resolve(LANG_PREF_ENGLISH, LANG_SYSTEM_SPANISH) == LANG_EN, "English gana al sistema en espanol");
 	CHECK(Lang_Resolve(LANG_PREF_SPANISH, LANG_SYSTEM_SPANISH) == LANG_ES, "Español con sistema en espanol");
+	CHECK(Lang_Resolve(LANG_PREF_CHINESE, LANG_SYSTEM_SPANISH) == LANG_ZH, "中文 gana al sistema en espanol");
+
+	// Chino simplificado y tradicional: ambos dan chino con la preferencia
+	// Sistema, y no desplazan a una preferencia explicita.
+	CHECK(Lang_Resolve(LANG_PREF_SYSTEM, LANG_SYSTEM_CHINESE_S) == LANG_ZH, "Sistema en chino simplificado deberia dar chino");
+	CHECK(Lang_Resolve(LANG_PREF_SYSTEM, LANG_SYSTEM_CHINESE_T) == LANG_ZH, "Sistema en chino tradicional deberia dar chino");
+	CHECK(Lang_Resolve(LANG_PREF_ENGLISH, LANG_SYSTEM_CHINESE_S) == LANG_EN, "English gana al sistema en chino");
+	CHECK(Lang_Resolve(LANG_PREF_SPANISH, LANG_SYSTEM_CHINESE_S) == LANG_ES, "Español gana al sistema en chino");
 
 	// Un idioma de sistema que no se pudo leer.
 	CHECK(Lang_Resolve(LANG_PREF_SYSTEM, -1) == LANG_EN, "Sistema sin idioma leido deberia dar ingles");
@@ -54,6 +63,7 @@ static void test_resolve(void) {
 	const int invalid[] = { -1, LANG_PREF_COUNT, 7, 1000 };
 	for (int i = 0; i < (int)(sizeof(invalid) / sizeof(invalid[0])); i++) {
 		CHECK(Lang_Resolve(invalid[i], LANG_SYSTEM_SPANISH) == LANG_ES, "preferencia %d con sistema en espanol", invalid[i]);
+		CHECK(Lang_Resolve(invalid[i], LANG_SYSTEM_CHINESE_S) == LANG_ZH, "preferencia %d con sistema en chino", invalid[i]);
 		CHECK(Lang_Resolve(invalid[i], 1) == LANG_EN, "preferencia %d con sistema en ingles", invalid[i]);
 	}
 }
@@ -67,6 +77,10 @@ static void test_apply(void) {
 	Lang_Apply(LANG_PREF_ENGLISH);
 	CHECK(Lang_Current() == LANG_EN, "Apply(English)");
 	CHECK(strcmp(Lang_Get(STR_SETTINGS_TITLE), "Settings") == 0, "Lang_Get en ingles");
+
+	Lang_Apply(LANG_PREF_CHINESE);
+	CHECK(Lang_Current() == LANG_ZH, "Apply(Chinese)");
+	CHECK(strcmp(Lang_Get(STR_SETTINGS_TITLE), "设置") == 0, "Lang_Get en chino");
 
 	// Volver a Sistema recalcula con el idioma guardado.
 	Lang_Apply(LANG_PREF_SYSTEM);
@@ -122,13 +136,16 @@ static int extract_specs(const char *fmt, char *out, int cap) {
 
 static void test_specifiers(void) {
 	for (int id = 0; id < STR_COUNT; id++) {
-		char en[128], es[128];
+		char en[128], es[128], zh[128];
 		const char *en_text = Lang_GetIn(LANG_EN, (LangString)id);
 		const char *es_text = Lang_GetIn(LANG_ES, (LangString)id);
+		const char *zh_text = Lang_GetIn(LANG_ZH, (LangString)id);
 
 		CHECK(extract_specs(en_text, en, sizeof(en)), "%s: especificador mal formado en ingles: \"%s\"", string_ids[id], en_text);
 		CHECK(extract_specs(es_text, es, sizeof(es)), "%s: especificador mal formado en espanol: \"%s\"", string_ids[id], es_text);
-		CHECK(strcmp(en, es) == 0, "%s: especificadores distintos: \"%s\" frente a \"%s\"", string_ids[id], en_text, es_text);
+		CHECK(extract_specs(zh_text, zh, sizeof(zh)), "%s: especificador mal formado en chino: \"%s\"", string_ids[id], zh_text);
+		CHECK(strcmp(en, es) == 0, "%s: especificadores distintos (en/es): \"%s\" frente a \"%s\"", string_ids[id], en_text, es_text);
+		CHECK(strcmp(en, zh) == 0, "%s: especificadores distintos (en/zh): \"%s\" frente a \"%s\"", string_ids[id], en_text, zh_text);
 	}
 }
 
