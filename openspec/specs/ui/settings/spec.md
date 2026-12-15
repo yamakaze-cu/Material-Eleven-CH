@@ -15,7 +15,7 @@ The system SHALL present all settings categories (storage/device, sort order, me
 
 #### Scenario: Language category is listed
 - **WHEN** the user opens Settings on the console
-- **THEN** the category list shows a language category after the equalizer, and selecting it shows the options System, English and Español as a single-choice list with the current choice marked
+- **THEN** the category list shows a language category after the equalizer, and selecting it shows the options System, English, Español and 中文 as a single-choice list with the current choice marked
 
 #### Scenario: Playback category is listed
 - **WHEN** the user opens Settings on the console
