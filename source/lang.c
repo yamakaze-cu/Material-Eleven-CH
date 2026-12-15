@@ -4,12 +4,17 @@
 
 static const char *const lang_table[LANG_COUNT][STR_COUNT] = {
 	[LANG_EN] = {
-#define X(id, en, es) [id] = en,
+#define X(id, en, es, zh) [id] = en,
 #include "lang_strings.h"
 #undef X
 	},
 	[LANG_ES] = {
-#define X(id, en, es) [id] = es,
+#define X(id, en, es, zh) [id] = es,
+#include "lang_strings.h"
+#undef X
+	},
+	[LANG_ZH] = {
+#define X(id, en, es, zh) [id] = zh,
 #include "lang_strings.h"
 #undef X
 	},
@@ -43,8 +48,14 @@ Lang Lang_Resolve(int preference, int system_lang) {
 			return LANG_EN;
 		case LANG_PREF_SPANISH:
 			return LANG_ES;
+		case LANG_PREF_CHINESE:
+			return LANG_ZH;
 		default:
-			return (system_lang == LANG_SYSTEM_SPANISH) ? LANG_ES : LANG_EN;
+			if (system_lang == LANG_SYSTEM_SPANISH)
+				return LANG_ES;
+			if (system_lang == LANG_SYSTEM_CHINESE_S || system_lang == LANG_SYSTEM_CHINESE_T)
+				return LANG_ZH;
+			return LANG_EN;
 	}
 }
 

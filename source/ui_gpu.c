@@ -216,7 +216,9 @@ static int UI_ProbeIsHangul(unsigned int c) {
 }
 static int UI_ProbeIsKana(unsigned int c) { return (c >= 0x3040 && c <= 0x30FF) || (c >= 0x31F0 && c <= 0x31FF); }
 static int UI_ProbeIsHan(unsigned int c) {
-	return (c >= 0x3400 && c <= 0x4DBF) || (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF);
+	return (c >= 0x3000 && c <= 0x303F) || (c >= 0x3400 && c <= 0x4DBF)
+		|| (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF)
+		|| (c >= 0xFF00 && c <= 0xFFEF);
 }
 
 // The same multi-font group a real fallback would ask for, so the probe tests

@@ -146,12 +146,12 @@ static void eq_item_activate(int i) {
 }
 
 // ---- Idioma ----
-// "English" and "Español" are written in their own language whatever the active
-// one is, so anyone can find their way back to theirs; only "System" is
+// "English", "Español" and "中文" are written in their own language whatever the
+// active one is, so anyone can find their way back to theirs; only "System" is
 // translated. The index is the LANG_PREF_* value stored in config.language.
-static const char *language_names[] = { NULL, "English", "Español" };
+static const char *language_names[] = { NULL, "English", "Español", "中文" };
 static int language_choice(void) {
-	return (config.language == LANG_PREF_ENGLISH || config.language == LANG_PREF_SPANISH) ? config.language : LANG_PREF_SYSTEM;
+	return (config.language == LANG_PREF_ENGLISH || config.language == LANG_PREF_SPANISH || config.language == LANG_PREF_CHINESE) ? config.language : LANG_PREF_SYSTEM;
 }
 static const char *language_item_label(int i) { return (i == LANG_PREF_SYSTEM) ? Lang_Get(STR_LANG_SYSTEM) : language_names[i]; }
 static void language_hint(char *buf, int size) { snprintf(buf, size, "%s", language_item_label(language_choice())); }
@@ -361,7 +361,8 @@ static void Menu_LogSettingsState(int category_index, int item_index) {
 	// The setting a suite changes to check the next scenario starts from the
 	// one before it.
 	LogLine_Str(&line, "lang", config.language == LANG_PREF_ENGLISH ? "english"
-		: config.language == LANG_PREF_SPANISH ? "spanish" : "system");
+		: config.language == LANG_PREF_SPANISH ? "spanish"
+		: config.language == LANG_PREF_CHINESE ? "chinese" : "system");
 	DebugLog_CommitState(&line, DEBUG_STATE_SETTINGS);
 }
 

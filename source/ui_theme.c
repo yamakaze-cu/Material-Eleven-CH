@@ -107,7 +107,13 @@ static int UI_FallbackGroupHangul(unsigned int c) {
 }
 static int UI_FallbackGroupKana(unsigned int c) { return (c >= 0x3040 && c <= 0x30FF) || (c >= 0x31F0 && c <= 0x31FF); }
 static int UI_FallbackGroupHan(unsigned int c) {
-	return (c >= 0x3400 && c <= 0x4DBF) || (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF);
+	// Han ideographs plus the CJK punctuation and fullwidth forms they sit next
+	// to in simplified-Chinese text (，。？！：（）…), which the Chinese font
+	// also covers. Without these the punctuation would be dropped, because no
+	// other predicate claims it.
+	return (c >= 0x3000 && c <= 0x303F) || (c >= 0x3400 && c <= 0x4DBF)
+		|| (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xF900 && c <= 0xFAFF)
+		|| (c >= 0xFF00 && c <= 0xFFEF);
 }
 
 static const vita2d_system_pvf_config ui_fallback_configs[] = {
