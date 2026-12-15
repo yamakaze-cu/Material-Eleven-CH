@@ -6,22 +6,26 @@ Define en qué idiomas se muestra la interfaz, cómo se elige el idioma activo y
 
 ## Requirements
 
-### Requirement: La interfaz está disponible en inglés y en español
-El sistema SHALL ofrecer la interfaz completa en exactamente dos idiomas, English y Español. Cada texto visible de la interfaz SHALL existir en ambos idiomas.
+### Requirement: La interfaz está disponible en inglés, español y chino simplificado
+El sistema SHALL ofrecer la interfaz completa en tres idiomas: English, Español y 中文 (chino simplificado). Cada texto visible de la interfaz SHALL existir en los tres idiomas.
 
 #### Scenario: Recorrido completo en cada idioma
-- **WHEN** en la consola se elige English en Ajustes > Idioma y se recorren Carpetas, Biblioteca (sus cuatro vistas, la pantalla sin carpeta elegida y un escaneo), Reproduciendo y Ajustes (todas sus categorías), y después se repite el recorrido con Español
+- **WHEN** en la consola se elige English en Ajustes > Idioma y se recorren Carpetas, Biblioteca (sus cuatro vistas, la pantalla sin carpeta elegida y un escaneo), Reproduciendo y Ajustes (todas sus categorías), y después se repite el recorrido con Español y con 中文
 - **THEN** en cada recorrido todos los títulos, etiquetas, hints de botones, contadores y avisos aparecen en el idioma elegido, y ninguno aparece vacío
 
 ### Requirement: El idioma inicial sigue al del sistema
-Mientras la preferencia de idioma sea "Sistema", el sistema SHALL mostrar la interfaz en Español si el idioma de la consola es español, y en English con cualquier otro idioma de la consola. "Sistema" SHALL ser el valor por defecto de una instalación nueva.
+Mientras la preferencia de idioma sea "Sistema", el sistema SHALL mostrar la interfaz en Español si el idioma de la consola es español, en 中文 si el idioma de la consola es chino (simplificado o tradicional), y en English con cualquier otro idioma de la consola. "Sistema" SHALL ser el valor por defecto de una instalación nueva.
 
 #### Scenario: Consola en español
 - **WHEN** la consola tiene el idioma del sistema en español y se abre la app por primera vez, sin `config.cfg`
 - **THEN** la interfaz aparece en español
 
+#### Scenario: Consola en chino
+- **WHEN** la consola tiene el idioma del sistema en chino simplificado o en chino tradicional, y se abre la app por primera vez, sin `config.cfg`
+- **THEN** la interfaz aparece en chino simplificado
+
 #### Scenario: Consola en otro idioma
-- **WHEN** la consola tiene el idioma del sistema en inglés, o en cualquier otro idioma que no sea español (por ejemplo, francés o japonés), y se abre la app por primera vez, sin `config.cfg`
+- **WHEN** la consola tiene el idioma del sistema en inglés, o en cualquier otro idioma que no sea español ni chino (por ejemplo, francés o japonés), y se abre la app por primera vez, sin `config.cfg`
 - **THEN** la interfaz aparece en inglés
 
 ### Requirement: El inglés es el respaldo
@@ -39,11 +43,11 @@ El sistema SHALL aplicar un idioma nuevo en cuanto el usuario lo elige, sin rein
 - **THEN** la pantalla de Ajustes se redibuja en el idioma nuevo en el mismo momento, la música sigue sin cortes, y al ir a Carpetas, Biblioteca y Reproduciendo esas pantallas también aparecen en el idioma nuevo
 
 ### Requirement: Los nombres de los idiomas se muestran en su propio idioma
-El sistema SHALL mostrar las opciones de idioma como "English" y "Español", sin importar cuál esté activo, para que un usuario pueda reconocer el suyo aunque no entienda el idioma activo. La opción "Sistema" SHALL mostrarse en el idioma activo.
+El sistema SHALL mostrar las opciones de idioma como "English", "Español" y "中文", sin importar cuál esté activo, para que un usuario pueda reconocer el suyo aunque no entienda el idioma activo. La opción "Sistema" SHALL mostrarse en el idioma activo.
 
 #### Scenario: Volver al propio idioma
 - **WHEN** la interfaz está en inglés y el usuario abre Settings > Language
-- **THEN** las opciones se leen "System", "English" y "Español"
+- **THEN** las opciones se leen "System", "English", "Español" y "中文"
 
 ### Requirement: El español es neutro y tiene ortografía completa
 Los textos en español SHALL escribirse en español neutro: sin voseo, con tuteo en las frases dirigidas al usuario y con infinitivo en los hints de botones. SHALL llevar todos los acentos y la ñ que les correspondan.
@@ -51,6 +55,13 @@ Los textos en español SHALL escribirse en español neutro: sin voseo, con tuteo
 #### Scenario: Revisión de los textos en español
 - **WHEN** con la interfaz en español se recorren las mismas pantallas que en el recorrido completo
 - **THEN** no aparece ninguna forma de voseo (por ejemplo, "Elegí" o "elegiste"), y palabras como "Atrás", "Triángulo", "Álbumes", "Categoría", "Continuación", "carátulas" y "dañado" aparecen con su acento o su ñ
+
+### Requirement: El chino es simplificado y usa puntuación de ancho completo
+Los textos en chino SHALL escribirse en chino simplificado (简体中文), no en chino tradicional. Como el chino no distingue singular de plural, las claves _ONE y _MANY SHALL llevar el mismo texto. Los hanzi y la puntuación de ancho completo SHALL dibujarse con las fuentes del sistema, igual que los demás caracteres que las fuentes propias no cubren.
+
+#### Scenario: Revisión de los textos en chino
+- **WHEN** con la interfaz en chino se recorren las mismas pantallas que en el recorrido completo
+- **THEN** todos los textos aparecen en chino simplificado (por ejemplo, 设置 y no 設置), y la puntuación de ancho completo (，。？！：（）) se ve completa, sin huecos
 
 ### Requirement: Cada pantalla muestra un solo idioma
 El sistema SHALL mostrar cada texto de la interfaz en el idioma activo, sin mezclar textos de otro idioma. Quedan exceptuados los nombres propios, que se muestran iguales en ambos idiomas: nombres de formatos, de presets de EQ, de dispositivos de almacenamiento y de los idiomas mismos.
